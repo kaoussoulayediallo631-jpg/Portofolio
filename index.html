@@ -21,7 +21,7 @@
 :root{color-scheme:light dark;
 --bg:light-dark(#E3E4DE,#191C1F);--panel:light-dark(#EFEFEA,#22262A);--ink:light-dark(#16181B,#ECECE6);--muted:light-dark(#4B5056,#A8ADB2);
 --line:light-dark(#16181B,#DCDCD6);--soft:light-dark(#C9CAC3,#363B40);--red:light-dark(#BF2320,#FF6457);
---scope:#121C24;--grid:#24323D;--trace:#F4C21C;--trace2:#5FC6E8}
+--scope:#121C24;--grid:#24323D;--trace:#F4C21C}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
@@ -77,9 +77,8 @@ section{padding:clamp(56px,8vw,104px) 0;border-bottom:3px solid var(--line)}
 .scope{background:#2A2E33;border-radius:14px;padding:14px;box-shadow:0 0 0 3px var(--line);color:#E8E8E3}
 .scr{position:relative;background:var(--scope);border-radius:6px;aspect-ratio:16/10;overflow:hidden;touch-action:pan-y}
 .scr canvas{position:absolute;inset:0;width:100%;height:100%}
-.read{position:absolute;left:10px;top:8px;font:500 12.5px/1.45 Archivo,sans-serif;font-stretch:90%;color:var(--trace);pointer-events:none;background:rgba(18,28,36,.82);padding:4px 8px;border-radius:4px}
+.read{position:absolute;left:10px;bottom:8px;font:500 12.5px/1.45 Archivo,sans-serif;font-stretch:90%;color:var(--trace);pointer-events:none;background:rgba(18,28,36,.82);padding:4px 8px;border-radius:4px}
 .read b{color:#fff;font-weight:600}
-.read .c2{color:var(--trace2)}
 .knobs{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:12px 4px 2px;font-size:13.5px;color:#C9CCCF}
 .knobs button{background:#3A3F45;color:#fff;border:0;border-radius:20px;min-height:44px;padding:0 16px;font:600 14px Archivo,sans-serif;cursor:pointer}
 .knobs button:hover{background:#4A5057}
@@ -231,7 +230,7 @@ dialog button{position:fixed;top:14px;right:14px;width:48px;height:48px;border-r
     </div>
     <div class="knobs">
      <button id="run" type="button" aria-pressed="true">Pause</button>
-     <span>Passez la souris ou le doigt sur l’écran pour lire la vitesse, la fréquence et la consigne 0–10 V.</span>
+     <span>Passez la souris ou le doigt sur l’écran pour lire la vitesse et la fréquence.</span>
     </div>
    </div>
    <figcaption>Profil de vitesse que j’ai programmé au TP6 : variateur ATV320 piloté par un automate LOGO! 8.3, cycle de 27 secondes. Tracé illustratif, calculé à partir de mes valeurs (accélération 4,6 s, décélération 3,5 s, 1300 tr/min = 43,3 Hz = 7,2 V).</figcaption>
@@ -372,9 +371,9 @@ const T=27, V=1300;
 const K=[[0,0],[4.6,V],[10,V],[13.5,0],[14,0],[18.6,-V],[23.5,-V],[27,0]];
 const sp=t=>{for(let i=1;i<K.length;i++){const[a,va]=K[i-1],[b,vb]=K[i];if(t<=b)return va+(vb-va)*(t-a)/(b-a)}return 0};
 const cv=$('cv'),cx=cv.getContext('2d'),scr=$('scr'),rd=$('read');
-let w=0,h=0,dpr=1,t0=performance.now(),head=0,run=!RM.matches,hov=null,last=0;
+let w=0,h=0,dpr=1,head=0,run=!RM.matches,started=run,hov=null;
 const size=()=>{dpr=Math.min(2,devicePixelRatio||1);w=scr.clientWidth;h=scr.clientHeight;cv.width=w*dpr;cv.height=h*dpr;cx.setTransform(dpr,0,0,dpr,0,0);draw()};
-const X=t=>t/T*w, Y=v=>h/2-v/V*h*.36, Y2=u=>h*.94-u/10*h*.2;
+const X=t=>t/T*w, Y=v=>h/2-v/V*h*.36;
 function draw(){
  if(!w)return;
  cx.clearRect(0,0,w,h);
@@ -382,24 +381,23 @@ function draw(){
  for(let i=1;i<10;i++){const x=Math.round(w*i/10)+.5;cx.beginPath();cx.moveTo(x,0);cx.lineTo(x,h);cx.stroke()}
  for(let i=1;i<8;i++){const y=Math.round(h*i/8)+.5;cx.beginPath();cx.moveTo(0,y);cx.lineTo(w,y);cx.stroke()}
  cx.strokeStyle='#3B5060';cx.beginPath();cx.moveTo(0,Math.round(h/2)+.5);cx.lineTo(w,Math.round(h/2)+.5);cx.stroke();
- const end=run||RM.matches?head:T, full=!run||RM.matches;
- const lim=full?T:end;
- // CH2 : consigne analogique 0–10 V (valeur absolue)
- cx.strokeStyle='#5FC6E8';cx.lineWidth=1.6;cx.globalAlpha=.85;cx.beginPath();
- for(let t=0;t<=lim;t+=.05){const u=Math.abs(sp(t))/V*7.2;t?cx.lineTo(X(t),Y2(u)):cx.moveTo(X(t),Y2(u))}cx.stroke();cx.globalAlpha=1;
+ // en pause, la courbe reste figée exactement à l’endroit atteint (head)
+ const full=!started, lim=full?T:head;
  // CH1 : vitesse
  cx.shadowColor='#F4C21C';cx.shadowBlur=10;cx.strokeStyle='#F4C21C';cx.lineWidth=2.6;cx.beginPath();
- for(let t=0;t<=lim;t+=.05){t?cx.lineTo(X(t),Y(sp(t))):cx.moveTo(0,Y(0))}cx.stroke();cx.shadowBlur=0;
+ cx.moveTo(0,Y(0));for(let t=.05;t<lim;t+=.05)cx.lineTo(X(t),Y(sp(t)));cx.lineTo(X(lim),Y(sp(lim)));cx.stroke();cx.shadowBlur=0;
  if(!full){cx.fillStyle='#fff';cx.beginPath();cx.arc(X(lim),Y(sp(lim)),4,0,7);cx.fill()}
  cx.fillStyle='#9FB2C0';cx.font='500 11px Archivo,sans-serif';
  cx.fillText('+1300 tr/min',w-84,Y(V)-8);cx.fillText('−1300 tr/min',w-84,Y(-V)+18);
  const tt=hov??(full?null:lim);
  if(hov!=null){cx.strokeStyle='rgba(255,255,255,.55)';cx.setLineDash([4,4]);cx.beginPath();cx.moveTo(X(hov)+.5,0);cx.lineTo(X(hov)+.5,h);cx.stroke();cx.setLineDash([])}
- const t=tt??0,v=sp(t),f=Math.abs(v)/V*43.3,u=Math.abs(v)/V*7.2;
- rd.innerHTML=`CH1 vitesse <b>${Math.round(v)} tr/min</b> · <b>${f.toFixed(1).replace('.',',')} Hz</b><br><span class="c2">CH2 consigne <b>${u.toFixed(1).replace('.',',')} V</b></span><br>t = <b>${t.toFixed(1).replace('.',',')} s</b> / 27 s · ${v>1?'marche avant':v<-1?'marche arrière':'arrêt'}`;
+ const t=tt??0,v=sp(t),f=Math.abs(v)/V*43.3;
+ rd.innerHTML=`CH1 vitesse <b>${Math.round(v)} tr/min</b> · <b>${f.toFixed(1).replace('.',',')} Hz</b><br>t = <b>${t.toFixed(1).replace('.',',')} s</b> / 27 s · ${v>1?'marche avant':v<-1?'marche arrière':'arrêt'}`;
 }
+let prev=null;
 function loop(now){
- if(run&&!document.hidden&&vis){head=((now-t0)/1000*3.4)%T;if(head<last)last=0;last=head;draw()}
+ const dt=prev==null?0:Math.min(.1,(now-prev)/1000);prev=now;
+ if(run&&!document.hidden&&vis){head=(head+dt*3.4)%T;draw()}
  requestAnimationFrame(loop);
 }
 let vis=true;
@@ -409,7 +407,7 @@ const pt=e=>{const r=scr.getBoundingClientRect();hov=Math.max(0,Math.min(T,(e.cl
 scr.addEventListener('pointermove',pt);scr.addEventListener('pointerdown',pt);
 scr.addEventListener('pointerleave',()=>{hov=null;draw()});
 const rb=$('run');
-const setRun=r=>{run=r;rb.textContent=r?'Pause':'Lecture';rb.setAttribute('aria-pressed',r);if(r)t0=performance.now()-head/3.4*1000;draw()};
+const setRun=r=>{run=r;if(r)started=true;rb.textContent=r?'Pause':'Lecture';rb.setAttribute('aria-pressed',r);draw()};
 rb.onclick=()=>setRun(!run);
 setRun(run);
 requestAnimationFrame(loop);
