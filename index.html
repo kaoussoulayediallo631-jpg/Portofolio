@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaoussoulaye Diallo · Électrotechnique et automatisme</title>
+<meta name="claude:search" content="Portfolio immersif d’un étudiant en BTS Électrotechnique qui cherche une alternance en école d’ingénieurs (automatisme, robotique). La page se lit comme le schéma synoptique d’une cellule électrique : un oscilloscope animé en ouverture, des sections qui se « mettent sous tension » au défilement, des projets filtrables avec photos et vidéos, un stage en postes HTA/BT et un contact. Genre : CV en ligne, portfolio technique.">
+<meta name="description" content="Étudiant en BTS Électrotechnique à Reims, à la recherche d’une alternance et d’une école d’ingénieurs en automatisme et robotique pour septembre 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#E3E4DE,#191C1F);--panel:light-dark(#EFEFEA,#22262A);--ink:light-dark(#16181B,#ECECE6);--muted:light-dark(#4B5056,#A8ADB2);
+--line:light-dark(#16181B,#DCDCD6);--soft:light-dark(#C9CAC3,#363B40);--red:light-dark(#BF2320,#FF6457);
+--scope:#121C24;--grid:#24323D;--trace:#F4C21C;--trace2:#5FC6E8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Archivo,system-ui,sans-serif;font-stretch:100%;overflow-x:clip}
+h1,h2,h3{font-stretch:125%;line-height:1.05;margin:0;font-weight:800;letter-spacing:-.01em}
+h2{font-size:clamp(32px,5vw,50px)}
+h3{font-size:clamp(19px,2.2vw,23px);font-stretch:112%;font-weight:700}
+p{margin:0 0 1em;max-width:68ch}
+a{color:inherit;text-underline-offset:3px}
+img,video{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.muted{color:var(--muted)}
+
+/* nav */
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:3px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:24px;height:60px}
+.brand{font-weight:800;font-stretch:125%;text-decoration:none;white-space:nowrap;font-size:17px}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+nav a{flex:none;text-decoration:none;padding:10px 10px;font-size:15px;color:var(--muted);border-radius:4px}
+nav a:hover,nav a.cur{color:var(--ink)}
+nav a.cur{box-shadow:inset 0 -3px 0 var(--red)}
+@media(max-width:760px){.brand{display:none}nav{margin-left:-10px}}
+
+/* synoptic rail */
+main{position:relative}
+.rail{position:absolute;left:max(10px,calc(50% - 660px));top:0;bottom:0;width:6px;background:var(--soft);display:none}
+.rail i{position:absolute;top:0;left:0;display:block;width:6px;background:var(--red)}
+@media(min-width:1100px){.rail{display:block}}
+
+section{padding:clamp(56px,8vw,104px) 0;border-bottom:3px solid var(--line)}
+.head{display:flex;align-items:center;gap:16px;margin-bottom:36px}
+.sw{flex:none;width:58px;height:40px;color:var(--line)}
+.sw .blade{transform-origin:20px 20px;transform:rotate(-32deg);transition:transform .5s cubic-bezier(.5,0,.2,1.4)}
+.on .sw .blade{transform:rotate(0)}
+.sw .dot{fill:var(--bg);stroke:currentColor;stroke-width:3}
+.on .sw .dot.r{fill:var(--red);stroke:var(--red)}
+
+/* hero */
+.hero{padding:clamp(28px,5vw,64px) 0 clamp(40px,6vw,72px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero .id{container-type:inline-size}
+.hero h1{font-size:clamp(34px,11.2cqi,104px);line-height:.95;letter-spacing:-.02em}
+.hero h1 span{display:block}
+.role{font-size:clamp(18px,2vw,21px);font-weight:600;margin:20px 0 14px;max-width:34ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:3px solid var(--line);font-weight:700;text-decoration:none;font-size:16px;background:transparent;color:var(--ink);cursor:pointer;font-family:inherit}
+.btn.main{background:var(--red);border-color:var(--red);color:#fff}
+.btn:hover{transform:translateY(-1px)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+
+/* scope */
+.scope{background:#2A2E33;border-radius:14px;padding:14px;box-shadow:0 0 0 3px var(--line);color:#E8E8E3}
+.scr{position:relative;background:var(--scope);border-radius:6px;aspect-ratio:16/10;overflow:hidden;touch-action:pan-y}
+.scr canvas{position:absolute;inset:0;width:100%;height:100%}
+.read{position:absolute;left:10px;top:8px;font:500 12.5px/1.45 Archivo,sans-serif;font-stretch:90%;color:var(--trace);pointer-events:none;background:rgba(18,28,36,.82);padding:4px 8px;border-radius:4px}
+.read b{color:#fff;font-weight:600}
+.read .c2{color:var(--trace2)}
+.knobs{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:12px 4px 2px;font-size:13.5px;color:#C9CCCF}
+.knobs button{background:#3A3F45;color:#fff;border:0;border-radius:20px;min-height:44px;padding:0 16px;font:600 14px Archivo,sans-serif;cursor:pointer}
+.knobs button:hover{background:#4A5057}
+.knobs span{flex:1 1 220px}
+
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:3px solid var(--line);margin-top:clamp(36px,5vw,60px)}
+.facts div{padding:18px 18px 0 0}
+.facts b{display:block;font-size:clamp(26px,3.4vw,40px);font-stretch:125%;font-weight:800;line-height:1.05}
+.facts span{color:var(--muted);font-size:15px;display:block;margin-top:6px;max-width:26ch}
+@media(max-width:760px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* about */
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
+.two p{font-size:18px}
+.quote{font-size:clamp(22px,2.6vw,30px);font-stretch:112%;font-weight:700;line-height:1.2;border-left:6px solid var(--red);padding-left:20px;margin:0}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+
+/* timeline */
+.tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:6px solid var(--line);counter-reset:none}
+.tl li{position:relative;padding:28px 20px 0 0}
+.tl li::before{content:"";position:absolute;top:-15px;left:0;width:24px;height:24px;border-radius:50%;background:var(--bg);border:5px solid var(--line)}
+.tl li.now::before{background:var(--red);border-color:var(--red)}
+.tl li.next::before{border-style:dashed}
+.tl time{font-weight:700;font-size:15px;color:var(--red)}
+.tl h3{margin:6px 0 8px}
+.tl p{font-size:15.5px;color:var(--muted)}
+@media(max-width:860px){.tl{grid-template-columns:1fr;border-top:0;border-left:6px solid var(--line);padding-left:0}.tl li{padding:0 0 28px 30px}.tl li::before{top:2px;left:-15px}}
+
+/* skills */
+.sk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:3px solid var(--line)}
+.sk div{padding:22px 22px 8px 0;border-right:1px solid var(--soft);margin-right:22px}
+.sk div:last-child{border-right:0}
+.sk ul{list-style:none;margin:14px 0 0;padding:0}
+.sk li{padding:7px 0;border-bottom:1px solid var(--soft);font-size:15.5px}
+.lang b{font-stretch:112%}
+@media(max-width:1000px){.sk{grid-template-columns:repeat(2,minmax(0,1fr))}.sk div:nth-child(2){border-right:0}}
+@media(max-width:560px){.sk{grid-template-columns:1fr}.sk div{border-right:0;margin-right:0}}
+
+/* projects */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:-12px 0 28px}
+.filters button{min-height:44px;padding:0 16px;border:2px solid var(--line);background:transparent;color:var(--ink);font:600 15px Archivo,sans-serif;cursor:pointer;border-radius:22px}
+.filters button[aria-pressed=true]{background:var(--line);color:var(--bg)}
+.plist{border-top:3px solid var(--line)}
+details.p{border-bottom:1px solid var(--soft)}
+details.p>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:132px minmax(0,1fr) auto;gap:20px;align-items:center;padding:18px 0}
+details.p>summary::-webkit-details-marker{display:none}
+.th{width:132px;aspect-ratio:4/3;background:var(--panel);overflow:hidden;border:2px solid var(--line);display:grid;place-items:center;color:var(--muted)}
+.th img{width:100%;height:100%;object-fit:cover}
+.th svg{width:56px;height:56px}
+summary h3{margin-bottom:6px}
+summary p{margin:0;color:var(--muted);font-size:15.5px}
+.tg{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tg i{font-style:normal;font-size:13px;padding:2px 9px;border:1px solid var(--soft);border-radius:12px;color:var(--muted)}
+.plus{width:44px;height:44px;border:2px solid var(--line);border-radius:50%;position:relative}
+.plus::before,.plus::after{content:"";position:absolute;left:50%;top:50%;width:16px;height:3px;background:var(--ink);transform:translate(-50%,-50%);transition:transform .25s}
+.plus::after{transform:translate(-50%,-50%) rotate(90deg)}
+details[open] .plus::after{transform:translate(-50%,-50%) rotate(0)}
+details.p>summary:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.body{padding:4px 0 36px 152px}
+.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:4px 36px}
+.dl h4{margin:14px 0 4px;font-size:15px;font-weight:700;color:var(--red)}
+.dl p{font-size:15.5px;margin:0}
+.media{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:24px}
+.media figure{margin:0}
+.media button{padding:0;border:2px solid var(--line);background:var(--panel);cursor:zoom-in;display:block;width:100%}
+.media img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.media video{width:100%;background:#000;border:2px solid var(--line);max-height:420px}
+figcaption{font-size:13.5px;color:var(--muted);margin-top:8px;line-height:1.45}
+@media(max-width:700px){details.p>summary{grid-template-columns:76px minmax(0,1fr) 44px;gap:14px}.th{width:76px}.body{padding-left:0}.tg{display:none}}
+
+/* stage */
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px)}
+.where{font-weight:600;margin:10px 0 18px}
+.missions{list-style:none;margin:0;padding:0;border-top:3px solid var(--line)}
+.missions li{padding:16px 0;border-bottom:1px solid var(--soft)}
+.missions h4{margin:0 0 6px;font-size:17px;font-stretch:112%}
+.missions p{font-size:15.5px;margin:0}
+.big{font-size:clamp(46px,6vw,76px);font-stretch:125%;font-weight:800;line-height:1;color:var(--red)}
+.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;margin-top:40px;scrollbar-width:thin}
+.strip figure{flex:0 0 min(78%,380px);scroll-snap-align:start;margin:0}
+.strip button{padding:0;border:2px solid var(--line);cursor:zoom-in;display:block;width:100%;background:var(--panel)}
+.strip img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.sbtn{display:flex;gap:10px;margin-top:14px}
+.sbtn button{width:48px;height:48px;border:2px solid var(--line);background:transparent;color:var(--ink);font-size:20px;cursor:pointer;border-radius:50%}
+.others{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:56px;border-top:3px solid var(--line);padding-top:24px}
+.others h4{margin:0 0 4px;font-size:17px;font-stretch:112%}
+.others p{font-size:15.5px;margin:0}
+.forum{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;margin-top:56px}
+.forum video{width:100%;border:3px solid var(--line);background:#000;max-height:520px}
+@media(max-width:860px){.stage,.forum,.others{grid-template-columns:1fr}}
+
+/* goals + contact */
+.goals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:6px solid var(--line)}
+.goals div{padding:24px 32px 0 0}
+.goals div+div{border-left:3px solid var(--line);padding-left:32px}
+.goals p{font-size:17px}
+@media(max-width:760px){.goals{grid-template-columns:1fr}.goals div+div{border-left:0;padding-left:0;border-top:1px solid var(--soft)}}
+#contact{background:var(--line);color:var(--bg);border-bottom:0}
+#contact .sw{color:var(--bg)}#contact .sw .dot{fill:var(--line)}
+#contact h2{font-size:clamp(36px,6vw,72px);max-width:16ch}
+.cgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:end;margin-top:28px}
+.mail{font-size:clamp(20px,3vw,32px);font-weight:700;font-stretch:112%;word-break:break-all}
+#contact .btn{border-color:var(--bg);color:var(--bg)}
+#contact .btn.main{background:var(--red);border-color:var(--red);color:#fff}
+.meta{color:color-mix(in srgb,var(--bg) 70%,transparent);font-size:15px;margin-top:18px}
+.toast{min-height:1.5em;font-size:15px;margin-top:10px}
+footer{background:var(--line);color:color-mix(in srgb,var(--bg) 65%,transparent);font-size:14px;padding:0 0 28px}
+@media(max-width:760px){.cgrid{grid-template-columns:1fr}}
+
+dialog{border:0;padding:0;background:transparent;max-width:min(1100px,94vw);max-height:92vh}
+dialog::backdrop{background:rgba(10,12,14,.86)}
+dialog img{max-height:80vh;width:auto;margin:0 auto;border:3px solid #E8E8E3}
+dialog p{color:#E8E8E3;text-align:center;margin:12px auto 0;font-size:15px}
+dialog button{position:fixed;top:14px;right:14px;width:48px;height:48px;border-radius:50%;border:0;background:#E8E8E3;color:#16181B;font-size:22px;cursor:pointer}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}.sw .blade{transform:rotate(0)}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <a class="brand" href="#accueil">Kaoussoulaye Diallo</a>
+  <nav id="nav" aria-label="Sections">
+   <a href="#apropos">À propos</a><a href="#formation">Formation</a><a href="#competences">Compétences</a><a href="#projets">Projets</a><a href="#experiences">Expériences</a><a href="#objectifs">Objectifs</a><a href="#contact">Contact</a>
+  </nav>
+ </div>
+</header>
+
+<main>
+<div class="rail" aria-hidden="true"><i id="fill"></i></div>
+
+<section class="hero" id="accueil">
+ <div class="wrap">
+  <div class="id">
+   <h1><span>Kaoussoulaye</span><span>Diallo</span></h1>
+   <p class="role">Étudiant en BTS Électrotechnique au Lycée Franklin Roosevelt, Reims</p>
+   <p>Je prépare mon entrée en école d’ingénieurs en automatisme, robotique et systèmes embarqués, en alternance, pour septembre 2027. Je cherche une entreprise qui me confie de vrais systèmes à câbler, programmer et mettre en service.</p>
+   <p class="muted">Dernière expérience : 6 semaines en intégration de postes HTA/BT pour centrales photovoltaïques chez Gay Électricité (mai à juin 2026).</p>
+   <div class="cta">
+    <a class="btn main" href="#contact">Me proposer une alternance</a>
+    <a class="btn" href="#objectifs">Voir mon projet d’école</a>
+   </div>
+  </div>
+  <figure style="margin:0">
+   <div class="scope">
+    <div class="scr" id="scr">
+     <canvas id="cv" aria-label="Oscilloscope : profil de vitesse du moteur sur un cycle de 27 secondes, marche avant à 1300 tr/min puis marche arrière à −1300 tr/min" role="img"></canvas>
+     <div class="read" id="read" aria-live="off"></div>
+    </div>
+    <div class="knobs">
+     <button id="run" type="button" aria-pressed="true">Pause</button>
+     <span>Passez la souris ou le doigt sur l’écran pour lire la vitesse, la fréquence et la consigne 0–10 V.</span>
+    </div>
+   </div>
+   <figcaption>Profil de vitesse que j’ai programmé au TP6 : variateur ATV320 piloté par un automate LOGO! 8.3, cycle de 27 secondes. Tracé illustratif, calculé à partir de mes valeurs (accélération 4,6 s, décélération 3,5 s, 1300 tr/min = 43,3 Hz = 7,2 V).</figcaption>
+  </figure>
+ </div>
+ <div class="wrap" style="display:block">
+  <div class="facts">
+   <div><b>6 semaines</b><span>de stage en intégration de postes HTA/BT</span></div>
+   <div><b>13 projets</b><span>de BTS, de l’automatisme à la préparation de chantier</span></div>
+   <div><b>HTA 24&nbsp;kV</b><span>raccordement d’embouts sur cellules, en atelier, sous supervision</span></div>
+   <div><b>17 nov. 2026</b><span>présentateur de projets au forum Technorientation</span></div>
+  </div>
+ </div>
+</section>
+
+<section id="apropos">
+ <div class="wrap">
+  <div class="head"><svg class="sw" viewBox="0 0 58 40" aria-hidden="true"><path d="M0 20h12M46 20h12" stroke="currentColor" stroke-width="5"/><g class="blade"><path d="M20 20h22" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></g><circle class="dot" cx="20" cy="20" r="6"/><circle class="dot r" cx="44" cy="20" r="6"/></svg><h2>À propos</h2></div>
+  <div class="two">
+   <div>
+    <p>Je viens du Sénégal, où j’ai commencé ma formation d’électricien à l’ESEBAT de Dakar, avant de poursuivre en France, à Reims.</p>
+    <p>Je veux devenir ingénieur en automatisme, robotique et systèmes embarqués. Le BTS me donne la pratique, l’école d’ingénieurs me donnera la théorie pour concevoir des systèmes complets. L’automatisme est ce que je pratique le plus au BTS ; la robotique et les systèmes embarqués me passionnent, et c’est vers eux que je veux aller.</p>
+    <p>Le 17 novembre 2026, j’ai présenté mon BTS et fait fonctionner nos machines devant des collégiens lors du forum Technorientation de mon lycée.</p>
+   </div>
+   <p class="quote">J’aime comprendre ce qui se passe derrière une machine, et le vérifier moi-même : un programme n’est pas fini tant qu’il n’a pas tourné sur le matériel.</p>
+  </div>
+ </div>
+</section>
+
+<section id="formation">
+ <div class="wrap">
+  <div class="head"><svg class="sw" viewBox="0 0 58 40" aria-hidden="true"><path d="M0 20h12M46 20h12" stroke="currentColor" stroke-width="5"/><g class="blade"><path d="M20 20h22" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></g><circle class="dot" cx="20" cy="20" r="6"/><circle class="dot r" cx="44" cy="20" r="6"/></svg><h2>Formation</h2></div>
+  <ol class="tl">
+   <li><time>oct. 2024 – juil. 2025</time><h3>BTS Électromécanique, 1re année</h3><p>ESEBAT, Dakar. Démarrage étoile-triangle, installations basse tension.</p></li>
+   <li class="now"><time>2025 – juin 2027, en cours</time><h3>BTS Électrotechnique</h3><p>Lycée Franklin Roosevelt, Reims. Automatisme industriel, schémas de puissance et de commande, câblage, variateurs, normes de sécurité électrique.</p></li>
+   <li><time>mai 2026</time><h3>Prévention du risque électrique</h3><p>Formation « Base BTS » du Lycée Roosevelt, préparation aux habilitations B1V, B2V, BR et BC.</p></li>
+   <li class="next"><time>septembre 2027, visé</time><h3>École d’ingénieurs en alternance</h3><p>Automatisme, robotique et systèmes embarqués.</p></li>
+  </ol>
+ </div>
+</section>
+
+<section id="competences">
+ <div class="wrap">
+  <div class="head"><svg class="sw" viewBox="0 0 58 40" aria-hidden="true"><path d="M0 20h12M46 20h12" stroke="currentColor" stroke-width="5"/><g class="blade"><path d="M20 20h22" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></g><circle class="dot" cx="20" cy="20" r="6"/><circle class="dot r" cx="44" cy="20" r="6"/></svg><h2>Compétences techniques</h2></div>
+  <div class="sk">
+   <div><h3>Puissance et HTA/BT</h3><ul><li>Câblage de transformateur HTA/BT et de TGBT</li><li>Raccordement d’embouts HTA 24 kV en atelier (hors tension, sous supervision), mise à la terre</li><li>Normes NF C 13-100 et NF C 15-100</li><li>Diagnostic de pannes, mise en service</li></ul></div>
+   <div><h3>Automatisme</h3><ul><li>Siemens LOGO! 8.3, Schneider Modicon M221</li><li>Zelio Logic, Unity Pro XL, Vijeo Designer</li><li>GRAFCET et Ladder</li><li>Capteurs TOR et analogiques (inductifs, capacitifs, fins de course, 0–10 V) : câblage et exploitation dans le programme</li><li>Variateurs de fréquence Schneider ATV320</li></ul></div>
+   <div><h3>Conception et calcul</h3><ul><li>SolidWorks (CAO, mise en plan)</li><li>WinRelais, Elec Calc Classic, PSIM</li><li>EcoStruxure Machine Expert Basic</li><li>Pack Office</li></ul></div>
+   <div class="lang"><h3>Langues</h3><ul><li><b>Français</b> C1 · scolarité et études supérieures en français</li><li><b>Peul</b> C2 · langue maternelle</li><li><b>Wolof</b> C1</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section id="projets">
+ <div class="wrap">
+  <div class="head"><svg class="sw" viewBox="0 0 58 40" aria-hidden="true"><path d="M0 20h12M46 20h12" stroke="currentColor" stroke-width="5"/><g class="blade"><path d="M20 20h22" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></g><circle class="dot" cx="20" cy="20" r="6"/><circle class="dot r" cx="44" cy="20" r="6"/></svg><h2>Projets et réalisations</h2></div>
+  <div class="filters" id="filters" role="group" aria-label="Filtrer les projets"></div>
+  <div class="plist" id="plist"></div>
+ </div>
+</section>
+
+<section id="experiences">
+ <div class="wrap">
+  <div class="head"><svg class="sw" viewBox="0 0 58 40" aria-hidden="true"><path d="M0 20h12M46 20h12" stroke="currentColor" stroke-width="5"/><g class="blade"><path d="M20 20h22" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></g><circle class="dot" cx="20" cy="20" r="6"/><circle class="dot r" cx="44" cy="20" r="6"/></svg><h2>Expériences professionnelles</h2></div>
+  <div class="stage">
+   <div>
+    <div class="big">8&nbsp;250&nbsp;kW</div>
+    <p class="muted">de parc photovoltaïque raccordé au poste de livraison sur lequel j’ai travaillé (19 onduleurs Huawei).</p>
+    <h3 style="margin-top:28px">Stage d’électrotechnicien, Gay Électricité</h3>
+    <p class="where">18 mai au 26 juin 2026, Châlons-en-Champagne</p>
+    <p>Service Intégration d’une entreprise qui fabrique des groupes électrogènes et des postes électriques pour les énergies renouvelables.</p>
+    <p>Quatre missions sur deux postes photovoltaïques et un groupe électrogène, évaluées sur les compétences C14 (réaliser un ouvrage électrique) et C15 (configurer les matériels) du BTS.</p>
+   </div>
+   <ul class="missions">
+    <li><h4>Poste de livraison · 3 semaines</h4><p>Poste de 3&nbsp;200 / 4&nbsp;085&nbsp;kVA pour un parc photovoltaïque (19 onduleurs Huawei, 8&nbsp;250&nbsp;kW). Câblage du transformateur auxiliaire, câblage et implantation du Smart Logger Huawei réalisés seul, source de secours 48 V DC (4 batteries en série), mise à la terre sur barrette de cuivre, raccordement des embouts HTA 24 kV sur les cellules, en atelier, hors tension et sous la supervision de mon tuteur (serrage à la clé dynamométrique, 50 Nm).</p></li>
+    <li><h4>Poste de transformation</h4><p>Câblage du transformateur élévateur et du TGBT, tirage de câbles de 1 à 95 mm² avec séparation par nature (puissance, commande, incendie). Difficulté : adapter les outils et la technique à des sections très différentes.</p></li>
+    <li><h4>Poste de livraison avec filtres harmoniques</h4><p>Participation au démarrage d’un poste atypique équipé de trois filtres accordés sur 150 Hz, installés sur prescription d’Enedis. Pose de la barrette de terre, fixation des chemins de câbles, tirage des câbles.</p></li>
+    <li><h4>Groupe électrogène</h4><p>Fabrication de barrettes de terre en cuivre, montage des boutons d’arrêt d’urgence (NF EN ISO 13850), câblage de l’éclairage interne et de la batterie de secours.</p></li>
+   </ul>
+  </div>
+  <div class="strip" id="strip" tabindex="0" aria-label="Photos du stage, faites défiler"></div>
+  <div class="sbtn"><button type="button" id="prev" aria-label="Photo précédente">‹</button><button type="button" id="next" aria-label="Photo suivante">›</button></div>
+
+  <div class="others">
+   <div><h4>Employé polyvalent, Le Grand Café</h4><p class="muted">CDI à temps partiel, 18 h par semaine, en parallèle du BTS</p><p>Service, travail en équipe et relation client, en tenant le rythme des cours et des TP.</p></div>
+   <div><h4>Restauration et hôtellerie</h4><p class="muted">Emplois précédents</p><p>KFC, McDonald’s, Brioche Dorée, La Tomate Verte : travail en équipe et relation client.</p></div>
+   <div><h4>Forum Technorientation</h4><p class="muted">17 novembre 2026</p><p>Volontaire et présentateur de projets : présentation du BTS, démonstrations de machines devant des collégiens.</p></div>
+  </div>
+  <div class="forum">
+   <video controls preload="metadata" playsinline src="assets/vid4.mp4"></video>
+   <div><h3>Forum Technorientation, 17 novembre 2026</h3><p class="muted" style="margin-top:10px">Visite des bancs et des projets présentés au forum du Lycée Roosevelt (vidéo de 44 secondes).</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="objectifs">
+ <div class="wrap">
+  <div class="head"><svg class="sw" viewBox="0 0 58 40" aria-hidden="true"><path d="M0 20h12M46 20h12" stroke="currentColor" stroke-width="5"/><g class="blade"><path d="M20 20h22" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></g><circle class="dot" cx="20" cy="20" r="6"/><circle class="dot r" cx="44" cy="20" r="6"/></svg><h2>Objectifs professionnels</h2></div>
+  <div class="goals">
+   <div><h3>École d’ingénieurs</h3><p class="where">Septembre 2027, en alternance</p><p>Dans l’automatisme, la robotique et les systèmes embarqués. Je veux apprendre à concevoir des systèmes automatisés complets, du capteur à la supervision.</p></div>
+   <div><h3>Alternance recherchée</h3><p class="where">Disponible en septembre 2027</p><p>Génie électrique, automatisme, automatique et informatique industrielle (A2I), robotique, systèmes embarqués, énergies renouvelables. Basé à Reims, ouvert aux missions sur site, hybrides ou à distance.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="contact">
+ <div class="wrap">
+  <div class="head"><svg class="sw" viewBox="0 0 58 40" aria-hidden="true"><path d="M0 20h12M46 20h12" stroke="currentColor" stroke-width="5"/><g class="blade"><path d="M20 20h22" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></g><circle class="dot" cx="20" cy="20" r="6"/><circle class="dot r" cx="44" cy="20" r="6"/></svg><h2>Une alternance à me proposer ?</h2></div>
+  <div class="cgrid">
+   <div>
+    <div class="mail">kaoussoulayed38@gmail.com</div>
+    <p class="meta">Reims, Grand Est · Permis B</p>
+   </div>
+   <div>
+    <div class="cta">
+     <button class="btn main" type="button" id="copy">Copier l’adresse e-mail</button>
+     <a class="btn" href="mailto:kaoussoulayed38@gmail.com">Écrire un e-mail</a>
+     <a class="btn" href="https://www.linkedin.com/in/kaoussoulaye-diallo-%C3%A9lectrotechnicien">Mon profil LinkedIn</a>
+    </div>
+    <p class="toast" id="toast" role="status"></p>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+<footer><div class="wrap">© 2026 Kaoussoulaye Diallo. Portfolio professionnel et académique.</div></footer>
+
+<dialog id="lb" aria-label="Image agrandie"><button type="button" id="lbx" aria-label="Fermer">×</button><img id="lbi" alt=""><p id="lbc"></p></dialog>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+
+/* ---------- oscilloscope ---------- */
+const T=27, V=1300;
+// profil : montée 4,6 s, palier, descente 3,5 s, puis même chose en arrière
+const K=[[0,0],[4.6,V],[10,V],[13.5,0],[14,0],[18.6,-V],[23.5,-V],[27,0]];
+const sp=t=>{for(let i=1;i<K.length;i++){const[a,va]=K[i-1],[b,vb]=K[i];if(t<=b)return va+(vb-va)*(t-a)/(b-a)}return 0};
+const cv=$('cv'),cx=cv.getContext('2d'),scr=$('scr'),rd=$('read');
+let w=0,h=0,dpr=1,t0=performance.now(),head=0,run=!RM.matches,hov=null,last=0;
+const size=()=>{dpr=Math.min(2,devicePixelRatio||1);w=scr.clientWidth;h=scr.clientHeight;cv.width=w*dpr;cv.height=h*dpr;cx.setTransform(dpr,0,0,dpr,0,0);draw()};
+const X=t=>t/T*w, Y=v=>h/2-v/V*h*.36, Y2=u=>h*.94-u/10*h*.2;
+function draw(){
+ if(!w)return;
+ cx.clearRect(0,0,w,h);
+ cx.strokeStyle='#24323D';cx.lineWidth=1;
+ for(let i=1;i<10;i++){const x=Math.round(w*i/10)+.5;cx.beginPath();cx.moveTo(x,0);cx.lineTo(x,h);cx.stroke()}
+ for(let i=1;i<8;i++){const y=Math.round(h*i/8)+.5;cx.beginPath();cx.moveTo(0,y);cx.lineTo(w,y);cx.stroke()}
+ cx.strokeStyle='#3B5060';cx.beginPath();cx.moveTo(0,Math.round(h/2)+.5);cx.lineTo(w,Math.round(h/2)+.5);cx.stroke();
+ const end=run||RM.matches?head:T, full=!run||RM.matches;
+ const lim=full?T:end;
+ // CH2 : consigne analogique 0–10 V (valeur absolue)
+ cx.strokeStyle='#5FC6E8';cx.lineWidth=1.6;cx.globalAlpha=.85;cx.beginPath();
+ for(let t=0;t<=lim;t+=.05){const u=Math.abs(sp(t))/V*7.2;t?cx.lineTo(X(t),Y2(u)):cx.moveTo(X(t),Y2(u))}cx.stroke();cx.globalAlpha=1;
+ // CH1 : vitesse
+ cx.shadowColor='#F4C21C';cx.shadowBlur=10;cx.strokeStyle='#F4C21C';cx.lineWidth=2.6;cx.beginPath();
+ for(let t=0;t<=lim;t+=.05){t?cx.lineTo(X(t),Y(sp(t))):cx.moveTo(0,Y(0))}cx.stroke();cx.shadowBlur=0;
+ if(!full){cx.fillStyle='#fff';cx.beginPath();cx.arc(X(lim),Y(sp(lim)),4,0,7);cx.fill()}
+ cx.fillStyle='#9FB2C0';cx.font='500 11px Archivo,sans-serif';
+ cx.fillText('+1300 tr/min',w-84,Y(V)-8);cx.fillText('−1300 tr/min',w-84,Y(-V)+18);
+ const tt=hov??(full?null:lim);
+ if(hov!=null){cx.strokeStyle='rgba(255,255,255,.55)';cx.setLineDash([4,4]);cx.beginPath();cx.moveTo(X(hov)+.5,0);cx.lineTo(X(hov)+.5,h);cx.stroke();cx.setLineDash([])}
+ const t=tt??0,v=sp(t),f=Math.abs(v)/V*43.3,u=Math.abs(v)/V*7.2;
+ rd.innerHTML=`CH1 vitesse <b>${Math.round(v)} tr/min</b> · <b>${f.toFixed(1).replace('.',',')} Hz</b><br><span class="c2">CH2 consigne <b>${u.toFixed(1).replace('.',',')} V</b></span><br>t = <b>${t.toFixed(1).replace('.',',')} s</b> / 27 s · ${v>1?'marche avant':v<-1?'marche arrière':'arrêt'}`;
+}
+function loop(now){
+ if(run&&!document.hidden&&vis){head=((now-t0)/1000*3.4)%T;if(head<last)last=0;last=head;draw()}
+ requestAnimationFrame(loop);
+}
+let vis=true;
+new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(scr);
+const ro=new ResizeObserver(size);ro.observe(scr);
+const pt=e=>{const r=scr.getBoundingClientRect();hov=Math.max(0,Math.min(T,(e.clientX-r.left)/r.width*T));draw()};
+scr.addEventListener('pointermove',pt);scr.addEventListener('pointerdown',pt);
+scr.addEventListener('pointerleave',()=>{hov=null;draw()});
+const rb=$('run');
+const setRun=r=>{run=r;rb.textContent=r?'Pause':'Lecture';rb.setAttribute('aria-pressed',r);if(r)t0=performance.now()-head/3.4*1000;draw()};
+rb.onclick=()=>setRun(!run);
+setRun(run);
+requestAnimationFrame(loop);
+
+/* ---------- projets ---------- */
+const CAT={all:'Tous',auto:'Automatisme',chantier:'Chantier et puissance',cablage:'Câblage',cao:'CAO et dessin'};
+const ic='<svg viewBox="0 0 56 56" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3"><rect x="8" y="10" width="40" height="36"/><path d="M8 22h40M18 32h8M18 38h20"/><circle cx="38" cy="16" r="2.5" fill="currentColor"/></svg>';
+const P=[
+{t:'Chantier d’armoire industrielle',c:'chantier',d:'Réalisé en décembre 2026',s:'Étude (8 h) puis réalisation (8 h) d’un chantier d’armoire industrielle en équipe de quatre, avec le rôle de pilote chargé de travaux, tenu deux fois, pour l’épreuve E6 du BTS (CCF, session 2027).',
+ tags:['Schéma multifilaire','Planning','Essais'],
+ b:[['Contexte','Épreuve E6 « Organisation de chantier » du BTS Électrotechnique, évaluée en contrôle en cours de formation. Le chantier consiste à installer une armoire industrielle qui alimente trois départs : prises monophasées, prises triphasées et éclairage. Il dure 8 heures, préparation, rangement et nettoyage compris, avec 4 exécutants électriciens ; mon équipe tient le rôle de chargé de travaux.'],
+ ['Ce que je prépare','Le schéma multifilaire de l’armoire, déduit du schéma unifilaire avec repérage des bornes, et le planning prévisionnel en macro-tâches et micro-tâches (préparation et sécurité, câblage de l’armoire, implantation des composants, chemin de câble, passage des câbles), avec les exécutants indiqués pour chaque tâche.'],
+ ['Déroulement','8 h d’étude puis 8 h de réalisation, les mercredi 2 et jeudi 3 décembre 2026. Le pilotage tournait entre les membres de l’équipe : cinq créneaux pour quatre étudiants, et je me suis porté volontaire pour piloter deux fois.'],
+ ['Aléas rencontrés','Des erreurs de câblage des exécutants, et des tubes IRL oubliés pour protéger les câbles entre le luminaire et l’armoire. En cause surtout, la coordination entre pilotes : chaque relève ne durait que 5 minutes, et ensuite le pilote précédent ne pouvait plus intervenir. Il a fallu reprendre le câblage et prévoir les tubes.'],
+ ['Fin de chantier et essais','Les 8 h écoulées, nous avons terminé le chantier entre pilotes, puis réalisé les essais : contrôle de continuité, mise sous tension progressive avec vérification des tensions, puis mise sous tension générale.'],
+ ['Ce que j’en retiens','Quand la relève est courte, tout doit être écrit : une fiche de passation précise (avancement, points à vérifier, matériel manquant) permet au pilote suivant de reprendre sans perdre d’information. Vérifier aussi la liste du matériel avant le démarrage et contrôler le câblage au fur et à mesure.']],
+ m:[['img01.jpg','Schéma unifilaire fourni dans le sujet : l’armoire et ses trois départs.'],['img02.jpg','Mon schéma multifilaire de puissance, déduit du schéma unifilaire.'],['img03.jpg','Mon schéma de la partie commande : marche, arrêt, contacteur, voyants et borniers.'],['img04.jpg','Liste des tâches du planning : macro-tâches en rouge, micro-tâches en bleu.']]},
+{t:'Presse : GRAFCET sur automate Modicon M221',c:'auto',d:'TP, décembre 2026',s:'Programmation d’une presse de découpe (serrage, 4 frappes, desserrage) avec un GRAFCET de production et un GRAFCET de conduite, testée en ligne.',
+ tags:['Modicon M221','GRAFCET','Ladder'],
+ b:[['Contexte','TP « Grafcet – Presse – Prise en main » du BTS Électrotechnique (décembre 2026), sur automate Schneider Modicon M221 programmé avec EcoStruxure Machine Expert Basic.'],
+ ['Système','Une presse qui découpe des pièces de tôle : un système de serrage (vérin double effet, distributeur 4/2 bistable) et un vérin de frappe (distributeur 3/2 monostable).'],
+ ['Cycle','Serrage de la pièce, quatre frappes successives comptées par un compteur, poinçon maintenu 0,3 s en bas, puis desserrage. Un voyant indique la position initiale de la machine.'],
+ ['Ce que j’ai fait','Le GRAFCET de production normal (étapes 1 à 6) et le GRAFCET de conduite (étapes 10 à 12), le compteur, la temporisation et les sorties en Ladder, avec l’adressage des entrées et sorties du tableau fourni.'],
+ ['Résultat','Programme exécuté en ligne en mode Run, sans erreur.']],
+ m:[['img05.jpg','GRAFCET de production normal (étapes 1 à 6) exécuté en ligne : mode Run, aucune erreur.'],['img06.jpg','Compteur de frappes : préréglé à 4, remis à zéro en fin de cycle.'],['img07.jpg','Sorties en Ladder : serrage, desserrage, poinçonnage et voyant de condition initiale.']]},
+{t:'TP6 · Profil de vitesse avec variateur ATV320',c:'auto',d:'TP de synthèse, Lycée Roosevelt',s:'TP de synthèse qui réunit les TP précédents (GRAFCET, programmation LOGO!, câblage) : cycle de vitesse automatique de 27 s sur moteur asynchrone, validé à l’oscilloscope.',
+ tags:['LOGO! 8.3','ATV320','Oscilloscope'],
+ b:[['Contexte','TP du BTS au Lycée Roosevelt, sur banc industriel.'],
+ ['Objectif','Commander un moteur asynchrone avec un cycle de vitesse automatique de 27 secondes, en marche avant et arrière.'],
+ ['Ce que j’ai fait','Calculs (1300 tr/min = 43,3 Hz, tension analogique de 7,2 V, accélération 4,6 s, décélération 3,5 s), schéma de câblage, GRAFCET converti en Ladder, paramétrage de l’ATV320, mode manuel.'],
+ ['Outils','LOGO! 8.3, Logo!Soft Comfort, Schneider ATV320, oscilloscope.'],
+ ['Difficulté','Logo!Soft Comfort ne gère pas le GRAFCET nativement : il a fallu le traduire en Ladder avec des relais RS (Set/Reset) pour mémoriser chaque étape.'],
+ ['Résultat','Forme d’onde 0–10 V relevée à l’oscilloscope, conforme au profil attendu.']],
+ m:[['img08.jpg','Banc du TP6 : variateur ATV320, automate LOGO! programmé sur Logo!Soft Comfort, et profil de vitesse relevé à l’oscilloscope.'],['img09.jpg','Câblage des entrées et sorties du LOGO! 8.3 et du variateur ATV320.'],['img10.jpg','Moteur du banc, oscilloscope et calculs : 7,2 V pour 43,3 Hz, soit 1300 tr/min.']]},
+{t:'Chaîne de commande d’un moteur asynchrone',c:'cablage',d:'Projet complet du BTS',s:'Coffret de commande deux sens de rotation, de la conception à la mise en service.',
+ tags:['Automate','Interverrouillages','Mise en service'],
+ b:[['Contexte','Projet complet du BTS Électrotechnique, de la conception à la mise en service.'],
+ ['Objectif','Réaliser un coffret de commande pour un démarrage deux sens de rotation, avec un cycle automatique sécurisé.'],
+ ['Ce que j’ai fait','Analyse fonctionnelle, schémas de puissance et de commande, programmation de l’automate (sécurités, interverrouillages, temporisations), câblage complet, vérification des protections.'],
+ ['Résultat','Cycle automatique testé et validé.']],
+ m:[['vid1.mp4','Coffret de commande, banc pneumatique et moteur du projet (vidéo de 15 secondes).']]},
+{t:'TP de câblage en filerie à l’ESEBAT, Dakar',c:'cablage',d:'2024-2025',s:'Circuits de commande de moteurs asynchrones câblés sur platine pendant ma première année de BTS Électromécanique, de nombreux TP de ce type.',
+ tags:['Contacteurs','Relais thermique','Fins de course'],
+ b:[['Contexte','TP pratiques de l’ESEBAT à Dakar (2024-2025) : câblage de platines de commande et essai sur moteur.'],
+ ['Exemples','Moteur à deux sens de marche ; commande d’un moteur avec fins de course.'],
+ ['Ce que j’ai fait','Câblage de la puissance et de la commande sur platine (contacteurs, relais thermique, boutons, fins de course), puis essai du moteur.']],
+ m:[['vid2.mp4','Platine câblée et essai du moteur à l’ESEBAT (vidéo de 20 secondes).'],['vid3.mp4','Platine d’un autre TP de câblage (vidéo de 4 secondes).']]},
+{t:'Cycle séquentiel sur Zelio Logic',c:'auto',d:'TP, Lycée Roosevelt',s:'Programme en langage à blocs fonctionnels (FBD) sous ZelioSoft 2 : séquence de cinq étapes commandant quatre sorties.',
+ tags:['Zelio Logic','FBD'],
+ b:[['Contexte','TP du BTS Électrotechnique au Lycée Roosevelt, sur relais programmable Schneider Zelio Logic.'],
+ ['Ce que j’ai fait','Séquence de cinq étapes avec des blocs de séquencement, condition de départ par une fonction ET, et sorties activées par des fonctions OU selon les étapes ; cinq entrées (I1 à I5) et quatre sorties (Q1 à Q4).'],
+ ['Outils','ZelioSoft 2, Zelio Logic, langage FBD.']],
+ m:[['img11.jpg','Programme FBD sous ZelioSoft 2 : étapes B09 à B14, fonctions OU B15 à B18, sorties Q1 à Q4.']]},
+{t:'Armoire électrique sous SolidWorks',c:'cao',d:'Projet de CAO industrielle',s:'Armoire modélisée en 3D, mise en plan et nomenclature de 14 références.',
+ tags:['SolidWorks','Mise en plan'],
+ b:[['Contexte','Projet de CAO industrielle du BTS.'],
+ ['Ce que j’ai fait','Modélisation 3D avec implantation des composants (arrêt d’urgence, boutons, voyants, contacteur), assemblage, mise en plan en trois vues cotées avec cartouche normalisé.'],
+ ['Résultat','Nomenclature complète de 14 références avec numéros de pièce et quantités.']],
+ m:[['img12.jpg','Modèle 3D de l’armoire sous SolidWorks, avec l’implantation des composants.'],['img13.jpg','Mise en plan en plusieurs vues et nomenclature de 14 références.']]},
+{t:'Plan technique normalisé',c:'cao',d:'Dessin industriel',s:'Plan A4 d’un relais avec embase, selon les normes du dessin industriel.',
+ tags:['Dessin industriel','Cotation'],
+ b:[['Ce que j’ai fait','Plan au format A4 d’un relais avec embase : vues de face, de dessus et en coupe, cotation en millimètres, mise en page selon les règles du dessin industriel.']],
+ m:[['img14.jpg','Plan A4 normalisé : vues de dessus, de face et en coupe.']]},
+{t:'Carrefour routier : automatisation et supervision',c:'auto',d:'Modicon M221 · Vijeo Designer',s:'Séquenceur de six étapes (cycle de 48 s) sur automate Modicon M221 en Ladder, avec supervision sous Vijeo Designer en Modbus TCP/IP.',
+ tags:['Ladder','Supervision','Modbus TCP/IP'],
+ b:[['Contexte','Gestion de la circulation d’un carrefour à deux axes (Nord-Sud et Est-Ouest), avec alternance contrôlée des autorisations de passage et exclusion mutuelle des mouvements incompatibles.'],
+ ['Séquence','Six états : Nord-Sud vert 20 s, Nord-Sud orange 3 s, rouge général 1 s, Est-Ouest vert 20 s, Est-Ouest orange 3 s, rouge général 1 s.'],
+ ['Programmation','Sous EcoStruxure Machine Expert Basic : un mot mémoire (%MW0) repère l’étape active, des comparateurs conditionnent les actions, six temporisateurs TON (20 s, 3 s, 1 s) autorisent les transitions et l’instruction MOVE passe à l’étape suivante. Les états sont ensuite décodés pour piloter les sorties des feux.'],
+ ['Supervision','Interface sous Vijeo Designer : représentation du carrefour, feux tricolores animés par les variables de l’automate, affichage du séquencement. Liaison Ethernet en Modbus TCP/IP, avec adressage et déclaration des variables.'],
+ ['Vérifications','Respect des durées, cohérence des transitions, jamais deux feux verts en même temps, remise à zéro des temporisateurs, concordance entre l’automate et l’IHM, continuité du cycle.'],
+ ['Outils','Modicon M221, EcoStruxure Machine Expert Basic, Vijeo Designer, Ladder.']],
+ seq:[['Nord-Sud vert',20,'#2E9E4F'],['N-S orange',3,'#E89A1C'],['Rouge',1,'#BF2320'],['Est-Ouest vert',20,'#2E9E4F'],['E-O orange',3,'#E89A1C'],['Rouge',1,'#BF2320']]},
+{t:'Automatisation et supervision d’un réservoir',c:'auto',d:'Unity Pro · Vijeo Designer',s:'Gestion du niveau d’un réservoir par automate, avec une interface de supervision sous Vijeo Designer.',
+ tags:['Unity Pro','Capteur 0–10 V','Supervision'],
+ b:[['Contexte','Étude et simulation d’un réservoir cylindrique de distribution d’eau : trois capteurs de niveau TOR, un capteur analogique 0–10 V, deux motopompes (P1 et P2) et une vanne qui simule la vidange.'],
+ ['Fonctionnement','P1 fonctionne seule sous 75 m³, les deux pompes sous 25 m³, P2 s’arrête au-dessus de 50 m³ et P1 poursuit le remplissage jusqu’au niveau maximal.'],
+ ['Ce que j’ai fait','GRAFCET et programmation de l’automate sous Unity Pro, supervision sous Vijeo Designer (cuve, capteurs, pompes, vanne, suivi du volume), scripts pour faire évoluer le niveau.'],
+ ['Outils','Unity Pro, Vijeo Designer.']]},
+{t:'Étude d’un chantier audiovisuel',c:'chantier',d:'Chantier blanc U52, session 2026',s:'Étude et organisation, en équipe de quatre avec le rôle de chargé de travaux, du chantier d’installation d’un vidéoprojecteur et de haut-parleurs dans une salle du lycée.',
+ tags:['Conduite de chantier','Planning','DOE'],
+ b:[['Contexte','Chantier blanc de l’unité U52 « Conduite de projet/chantier » du BTS (phase d’apprentissage, session 2026), qui prépare le CCF. Compétences visées : normes et réglementations (C1), gestion des risques et des aléas (C3), conduite du chantier (C12). Le chantier porte sur la salle E040 : vidéoprojecteur suspendu au plafond et réglé sur tout le tableau blanc, haut-parleurs de part et d’autre du tableau, prises au-dessus du faux plafond.'],
+ ['Préparation technique','Protection dans le coffret de distribution, goulottes, alimentations, modules de connexion au poste professeur (RCA, HDMI, RJ45, prises), déplacement d’une prise réseau RJ45.'],
+ ['Organisation','Décomposition en macro-tâches et micro-tâches avec durées estimées, planning prévisionnel global (A3) et planning de pilotage individuel (A4), fiches travaux pour trois exécutants habilités B1, listes d’outillage et de constituants, nomenclature avec références constructeur, préparation du DOE.'],
+ ['À noter','Exercice d’étude et d’organisation uniquement : l’installation avait déjà été réalisée par la promotion précédente, nous n’avons pas fait les travaux.']]},
+{t:'Automatisation d’un système de traitement chimique',c:'auto',d:'LOGO! · GRAFCET',s:'Système qui immerge des pièces métalliques dans trois bacs, avec un moteur réversible et un vérin pneumatique.',
+ tags:['LOGO!','GRAFCET','Capteurs'],
+ b:[['Fonctionnement','Un moteur déplace le support dans les deux sens, des capteurs détectent chaque position, puis le vérin descend la pièce dans le bac, la remonte, et le cycle se poursuit.'],
+ ['Capteurs','Deux capteurs inductifs et un capteur capacitif.'],
+ ['Cycle','La pièce passe du poste de lavage au poste de dégraissage, puis au poste de traitement, avec chauffage et temporisations de 3 s et 6 s à chaque descente dans un bac.'],
+ ['Ce que j’ai fait','Analyse du procédé, GRAFCET de commande, programmation de la séquence, gestion du moteur dans les deux sens, prise en compte des capteurs, commande du vérin, avec tableau d’affectation des entrées et sorties du contrôleur LOGO! (I1 à I11, Q1 à Q4).']],
+ m:[['img15.jpg','GRAFCET de programmation du cycle, étapes 10 à 21.'],['img16.jpg','Tableau d’affectation des entrées et sorties du contrôleur LOGO!.']]},
+{t:'TP hebdomadaires d’Analyse, Diagnostic et Maintenance',c:'chantier',d:'3 h chaque semaine',s:'Trois heures de TP chaque semaine : un nouveau système ou une nouvelle machine étudié, avec essais et mesures.',
+ tags:['Diagnostic','Mesures','Dimensionnement'],
+ b:[['Activités','Analyse du fonctionnement de machines et de systèmes électriques, essais et mesures, étude de phénomènes électriques, dimensionnement de composants, programmation selon le système, étude de la compensation et de ses effets, analyse des résultats pour repérer d’éventuelles anomalies.'],
+ ['Compétences','Analyse, diagnostic, maintenance, essais et mesures, dimensionnement.']]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const med=([f,c])=>f.endsWith('.mp4')
+ ?`<figure><video controls preload="metadata" playsinline src="assets/${f}"></video><figcaption>${esc(c)}</figcaption></figure>`
+ :`<figure><button type="button" data-z="${f}" data-c="${esc(c)}"><img loading="lazy" src="assets/${f}" alt="${esc(c)}"></button><figcaption>${esc(c)}</figcaption></figure>`;
+const seq=s=>`<div style="margin-top:24px"><h4 style="margin:0 0 8px;font-size:15px;color:var(--red)">Cycle de 48 s</h4><div style="display:flex;height:34px;border:2px solid var(--line)">${s.map(([n,d,c])=>`<div title="${n} ${d} s" style="width:${d/48*100}%;background:${c}"></div>`).join('')}</div><div style="display:flex;font-size:13px;color:var(--muted);margin-top:6px">${s.map(([n,d])=>`<span style="width:${d/48*100}%;overflow:hidden;white-space:nowrap">${d>=20?n+' · ':''}${d} s</span>`).join('')}</div></div>`;
+$('plist').innerHTML=P.map((p,i)=>{const th=p.m?.find(x=>x[0].endsWith('.jpg'));return `<details class="p" data-c="${p.c}" id="p${i+1}">
+<summary><div class="th">${th?`<img loading="lazy" src="assets/${th[0]}" alt="">`:ic}</div><div><h3>${esc(p.t)}</h3><p>${esc(p.s)}</p><div class="tg"><i>${esc(p.d)}</i>${p.tags.map(t=>`<i>${esc(t)}</i>`).join('')}</div></div><span class="plus" aria-hidden="true"></span></summary>
+<div class="body"><div class="dl">${p.b.map(([h,t])=>`<div><h4>${esc(h)}</h4><p>${esc(t)}</p></div>`).join('')}</div>${p.seq?seq(p.seq):''}${p.m?`<div class="media">${p.m.map(med).join('')}</div>`:''}</div></details>`}).join('');
+$('filters').innerHTML=Object.entries(CAT).map(([k,v])=>`<button type="button" data-f="${k}" aria-pressed="${k==='all'}">${v} <span class="muted">${k==='all'?P.length:P.filter(p=>p.c===k).length}</span></button>`).join('');
+$('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const f=b.dataset.f;
+ for(const x of $('filters').children)x.setAttribute('aria-pressed',x===b);
+ for(const d of $('plist').children)d.hidden=!(f==='all'||d.dataset.c===f)});
+addEventListener('claude:export',e=>e.detail.setRows('#plist',P.map(p=>({Projet:p.t,Résumé:p.s,Contexte:p.d,Détail:p.b.map(([h,t])=>h+' : '+t).join(' | ')}))));
+
+/* ---------- stage photos ---------- */
+const S=[['img17.jpg','Smart Logger Huawei câblé et implanté dans le TGBT d’un poste photovoltaïque.'],['img18.jpg','Embouts d’embrochage HTA 24 kV sur une cellule, blindages des câbles reliés à la terre.'],['img19.jpg','Transformateur élévateur d’un poste de transformation : câbles HTA embrochés et barres de cuivre BT.'],['img20.jpg','Cellules HTA du poste de livraison avec leur schéma synoptique et leurs verrouillages à clés.'],['img21.jpg','Barrette de terre en cuivre fabriquée à l’atelier : découpe, perçage et cosses serties.']];
+const st=$('strip');st.innerHTML=S.map(med).join('');
+const step=d=>{const f=st.firstElementChild;st.scrollBy({left:d*(f.offsetWidth+14),behavior:RM.matches?'auto':'smooth'})};
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+st.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){step(1);e.preventDefault()}if(e.key==='ArrowLeft'){step(-1);e.preventDefault()}});
+
+/* ---------- lightbox ---------- */
+const lb=$('lb');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(!b)return;$('lbi').src='assets/'+b.dataset.z;$('lbi').alt=b.dataset.c;$('lbc').textContent=b.dataset.c;lb.showModal()});
+$('lbx').onclick=()=>lb.close();lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+
+/* ---------- mise sous tension au défilement ---------- */
+const secs=[...document.querySelectorAll('main section')],links=[...document.querySelectorAll('#nav a')];
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)e.target.classList.add('on')},{rootMargin:'0px 0px -30% 0px'});
+secs.forEach(s=>io.observe(s));
+const fill=$('fill'),mn=document.querySelector('main');
+const onScroll=()=>{const r=mn.getBoundingClientRect(),p=Math.max(0,Math.min(1,(innerHeight*.6-r.top)/r.height));fill.style.height=(p*r.height)+'px';fill.style.top='0';
+ let cur='';for(const s of secs)if(s.getBoundingClientRect().top<innerHeight*.4)cur=s.id;
+ links.forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+cur))};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* ---------- contact ---------- */
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText('kaoussoulayed38@gmail.com');$('toast').textContent='Adresse copiée : kaoussoulayed38@gmail.com'}catch(e){$('toast').textContent='Copie impossible ici : sélectionnez l’adresse ci-dessus.'}};
+}
+</script>
+</body>
+</html>
